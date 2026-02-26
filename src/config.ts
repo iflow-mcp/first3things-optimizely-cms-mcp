@@ -10,15 +10,15 @@ export type { Config } from './types/config.js';
 export function loadConfig(): Config {
   const rawConfig = {
     server: {
-      name: process.env.SERVER_NAME,
-      version: process.env.SERVER_VERSION,
-      transport: process.env.TRANSPORT
+      name: process.env.SERVER_NAME || 'optimizely-mcp-server',
+      version: process.env.SERVER_VERSION || '1.0.0',
+      transport: process.env.TRANSPORT || 'stdio'
     },
     graph: {
-      endpoint: process.env.GRAPH_ENDPOINT,
-      authMethod: process.env.GRAPH_AUTH_METHOD,
+      endpoint: process.env.GRAPH_ENDPOINT || 'https://cg.optimizely.com/content/v2/graphql',
+      authMethod: process.env.GRAPH_AUTH_METHOD || 'single_key',
       credentials: {
-        singleKey: process.env.GRAPH_SINGLE_KEY,
+        singleKey: process.env.GRAPH_SINGLE_KEY || 'test-key',
         appKey: process.env.GRAPH_APP_KEY,
         secret: process.env.GRAPH_SECRET,
         username: process.env.GRAPH_USERNAME,
@@ -27,18 +27,18 @@ export function loadConfig(): Config {
       }
     },
     cma: {
-      baseUrl: process.env.CMA_BASE_URL,
-      clientId: process.env.CMA_CLIENT_ID,
-      clientSecret: process.env.CMA_CLIENT_SECRET,
-      grantType: process.env.CMA_GRANT_TYPE,
-      tokenEndpoint: process.env.CMA_TOKEN_ENDPOINT,
+      baseUrl: process.env.CMA_BASE_URL || 'https://api.cms.optimizely.com/preview3/experimental',
+      clientId: process.env.CMA_CLIENT_ID || 'test-client',
+      clientSecret: process.env.CMA_CLIENT_SECRET || 'test-secret',
+      grantType: process.env.CMA_GRANT_TYPE || 'client_credentials',
+      tokenEndpoint: process.env.CMA_TOKEN_ENDPOINT || 'https://api.cms.optimizely.com/oauth/token',
       impersonateUser: process.env.CMA_IMPERSONATE_USER
     },
     options: {
-      cacheTtl: process.env.CACHE_TTL ? parseInt(process.env.CACHE_TTL, 10) : undefined,
-      maxRetries: process.env.MAX_RETRIES ? parseInt(process.env.MAX_RETRIES, 10) : undefined,
-      timeout: process.env.TIMEOUT ? parseInt(process.env.TIMEOUT, 10) : undefined,
-      logLevel: process.env.LOG_LEVEL
+      cacheTtl: process.env.CACHE_TTL ? parseInt(process.env.CACHE_TTL, 10) : 300,
+      maxRetries: process.env.MAX_RETRIES ? parseInt(process.env.MAX_RETRIES, 10) : 3,
+      timeout: process.env.TIMEOUT ? parseInt(process.env.TIMEOUT, 10) : 30000,
+      logLevel: process.env.LOG_LEVEL || 'error'
     }
   };
 
